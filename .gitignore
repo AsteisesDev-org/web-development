@@ -1,0 +1,9 @@
+.env
+results/
+diagnostika/KEY.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

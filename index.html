@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальная диагностика инженерных и управленческих компетенций Senior / Tech Lead / Team Lead.">
+  <title>Senior → Lead — диагностика компетенций</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">Engineering diagnostic / 2026</p>
+      <div class="hero__title-row">
+        <div>
+          <h1>Senior <span aria-hidden="true">→</span> Lead</h1>
+          <p class="hero__lead">Большой срез знаний, практических навыков и управленческой зрелости.</p>
+        </div>
+        <div class="privacy-badge">
+          <span class="privacy-badge__dot" aria-hidden="true"></span>
+          Только локально. Без сети и аналитики
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="welcome" aria-labelledby="welcome-title">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p class="section-kicker">Не экзамен на память</p>
+          <h2 id="welcome-title">Найдём не только пробелы, но и ложную уверенность</h2>
+          <p>Отвечайте так, как отвечали бы на собеседовании или принимали решение в рабочем проекте: без ИИ, поисковика и документации. Если не знаете — выберите «Не знаю». Это точнее и полезнее угадывания.</p>
+          <p>Практические задания можно решать словами и псевдокодом, если отдельно не требуется код. Полный срез рассчитан на несколько независимых сессий.</p>
+        </div>
+        <aside class="rules-card" aria-label="Правила прохождения">
+          <h3>Как получить честный результат</h3>
+          <ol>
+            <li>Не используйте подсказки и внешние источники.</li>
+            <li>Сначала дайте ответ, затем отметьте уверенность.</li>
+            <li>В задачах называйте допущения и компромиссы.</li>
+            <li>Делайте перерыв между сложными разделами.</li>
+          </ol>
+        </aside>
+      </div>
+
+      <div class="stats" aria-label="Объём диагностики">
+        <div class="stat-card"><strong id="totalCount">—</strong><span>заданий в полном срезе</span></div>
+        <div class="stat-card"><strong id="sectionCount">—</strong><span>тематических разделов</span></div>
+        <div class="stat-card"><strong id="coreCount">—</strong><span>заданий в экспрессе</span></div>
+        <div class="stat-card"><strong id="estimatedTime">—</strong><span>ориентировочно, без перерывов</span></div>
+      </div>
+
+      <div class="start-card">
+        <div>
+          <h3>Режим прохождения</h3>
+          <p>Экспресс показывает ключевой минимум. Полный срез включает углублённые вопросы и все практические задачи.</p>
+        </div>
+        <fieldset class="mode-picker">
+          <legend class="visually-hidden">Режим прохождения</legend>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="full" checked>
+            <span><strong>Полный срез</strong><small>Максимально широкая диагностика</small></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="core">
+            <span><strong>Экспресс</strong><small>Ключевые вопросы для первого прохода</small></span>
+          </label>
+        </fieldset>
+        <div class="start-actions">
+          <button id="startButton" class="button button--primary" type="button">Начать диагностику</button>
+          <button id="resumeButton" class="button button--secondary" type="button" hidden>Продолжить сохранённое</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" aria-label="Вопросы диагностики" hidden>
+      <div class="toolbar">
+        <button id="homeButton" class="button button--ghost" type="button">Обзор</button>
+        <div class="progress-block">
+          <div class="progress-block__labels"><span id="progressText">0 из 0</span><span id="progressPercent">0%</span></div>
+          <progress id="progressBar" max="100" value="0">0%</progress>
+        </div>
+        <label class="toolbar-field">
+          <span>Раздел</span>
+          <select id="sectionNav"></select>
+        </label>
+        <label class="toolbar-field">
+          <span>Показать</span>
+          <select id="answerFilter">
+            <option value="all">Все задания</option>
+            <option value="unanswered">Без ответа</option>
+            <option value="uncertain">Низкая уверенность</option>
+            <option value="answered">С ответом</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="utility-bar">
+        <span id="saveStatus" class="save-status" role="status">Ответы сохраняются в этом браузере</span>
+        <div class="utility-actions">
+          <button id="exportMarkdownButton" class="text-button" type="button">Экспорт Markdown</button>
+          <button id="exportJsonButton" class="text-button" type="button">Экспорт JSON</button>
+          <label class="text-button file-button">Импорт<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+          <button id="resetButton" class="text-button text-button--danger" type="button">Сбросить</button>
+        </div>
+      </div>
+
+      <div id="sectionHeader" class="section-header"></div>
+      <div id="questionList" class="question-list"></div>
+      <div id="emptyFilter" class="empty-state" hidden>Под выбранный фильтр ничего не попало.</div>
+
+      <nav class="section-pagination" aria-label="Переход между разделами">
+        <button id="previousSectionButton" class="button button--secondary" type="button">Предыдущий раздел</button>
+        <button id="nextSectionButton" class="button button--primary" type="button">Следующий раздел</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Что дальше:</strong> экспортируйте Markdown или JSON и передайте файл агенту на проверку. В файле будут вопросы, ваши ответы и уверенность — без эталонных ответов.</p>
+      <p>Локальное хранилище не заменяет резервную копию. Экспортируйте результат после каждой сессии.</p>
+    </div>
+  </footer>
+
+  <dialog id="resetDialog" class="dialog">
+    <form method="dialog">
+      <h2>Сбросить все ответы?</h2>
+      <p>Если у вас были ответы, JSON-копия уже скачана при нажатии «Сбросить». После очистки восстановить их можно только из экспортированного файла.</p>
+      <div class="dialog__actions">
+        <button class="button button--secondary" value="cancel">Отмена</button>
+        <button id="confirmResetButton" class="button button--danger" value="confirm">Сбросить ответы</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
